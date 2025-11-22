@@ -1,0 +1,107 @@
+<odoo>
+	<data>
+		<record id="airliner_action" model="ir.actions.act_window">
+			<field name="name">Airliners</field>
+			<field name="res_model">agency.airliner</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+
+		<record id="passenger_action" model="ir.actions.act_window">
+			<field name="name">Passengers</field>
+			<field name="res_model">res.partner</field>
+			<field name="view_mode">kanban,tree,form</field>
+		</record>
+
+		<record id="flight_action" model="ir.actions.act_window">
+			<field name="name">Flights</field>
+			<field name="res_model">product.template</field>
+			<field name="view_mode">kanban,tree,form</field>
+		</record>
+
+		<record id="booking_action" model="ir.actions.act_window">
+			<field name="name">Bookings</field>
+			<field name="res_model">sale.order</field>
+			<field name="view_mode">tree,kanban,calendar,pivot,graph,activity,form</field>
+		</record>
+
+		<record id="flight_product_template_inherit" model="ir.ui.view">
+			<field name="name">product.template.inherit.flight</field>
+			<field name="model">product.template</field>
+			<field name="inherit_id" ref="product.product_template_form_view"/>
+			<field name="arch" type="xml">
+				<xpath expr="//form/sheet/notebook" position="inside">
+					<page string="Travel Agency">
+						<group>
+							<field name="from_loc"/>
+							<field name="to_loc"/>
+							<field name="dep_time"/>
+							<field name="land_time"/>
+							<field name="total_flight_time"/>
+							<field name="airline"/>
+						</group>
+					</page>
+				</xpath>
+			</field>
+		</record>
+
+		<!-- <record id="passenger_res_partner_inherit" model="ir.ui.view">
+			<field name="name">res.partner.inherit.passenger</field>
+			<field name="model">res.partner</field>
+			<field name="inherit_id" ref="base.view_partner_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//form/sheet/notebook" position="inside">
+					<page string="Travel Agency">
+						<group>
+							<field name="passport_num"/>
+							<field name="last_flight"/>
+							<field name="bookings"/>
+						</group>
+					</page>
+				</xpath>
+			</field>
+		</record> -->
+
+		<!-- <record id="booking_sale_order_inherit" model="ir.ui.view">
+			<field name="name">sale.order.inherit.booking</field>
+			<field name="model">sale.order</field>
+			<field name="inherit_id" ref="sale.view_order_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//form/sheet/notebook" position="inside">
+					<page string="Travel Agency">
+						<group>
+							<field name="airline"/>
+						</group>
+					</page>
+				</xpath>
+			</field>
+		</record> -->
+
+		<menuitem
+			id = "root_menu"
+			name = "Agency"/>
+
+		<menuitem
+			id = "airliner_menu"
+			name = "Airliner"
+			action = "airliner_action"
+			parent = "root_menu"/>
+
+		<menuitem
+			id = "passenger_menu"
+			name = "Passenger"
+			action = "passenger_action"
+			parent = "root_menu"/>
+
+		<menuitem
+			id = "flight_menu"
+			name = "Flight"
+			action = "flight_action"
+			parent = "root_menu"/>
+
+		<menuitem
+			id = "booking_menu"
+			name = "Booking"
+			action = "booking_action"
+			parent = "root_menu"/>
+	</data>
+</odoo>
